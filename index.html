@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0a0a0d">
+<title>Delve: the Ashen Depths</title>
+<meta name="claude:search" content="A browser ASCII roguelike dungeon crawler. Pick one of seven races and seven classes, then descend fifteen procedurally generated floors of caves, crypts and molten halls, fighting dozens of monster types and three bosses. Gather randomized loot with rarities and affixes, pick up items by hand, swap gear any time from an inventory screen, exploit monster weaknesses to slash, pierce, blunt and elemental damage, learn spells from tomes, and choose perks on level up. Drawn with the DawnLike 16x16 pixel-art tileset (switchable to classic colored ASCII glyphs), in the style of Rogue, NetHack and Brogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="left">
+    <div id="mapwrap"><canvas id="cv"></canvas><div id="zoom"><button data-z="-1" tabindex="-1" aria-label="Zoom out">−</button><button data-z="1" tabindex="-1" aria-label="Zoom in">+</button></div></div>
+    <div id="hover">Move the mouse over the map to look at things.</div>
+    <div id="dock"><div id="dpad"></div><div id="log"></div><div id="acts"></div></div>
+  </div>
+  <div id="side"></div>
+</div>
+<div id="ov"></div>
+
+<!-- Load order matters: data first, then systems, then UI and input, main.js last. -->
+<script src="js/data/atlas.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/rng.js"></script>
+<script src="js/data/races-classes.js"></script>
+<script src="js/data/abilities.js"></script>
+<script src="js/data/perks.js"></script>
+<script src="js/data/monsters.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/data/tiles.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/messages.js"></script>
+<script src="js/world/mapgen.js"></script>
+<script src="js/world/itemgen.js"></script>
+<script src="js/player/stats.js"></script>
+<script src="js/world/fov.js"></script>
+<script src="js/render/fx.js"></script>
+<script src="js/combat/combat.js"></script>
+<script src="js/ai/distance-map.js"></script>
+<script src="js/ai/monster-ai.js"></script>
+<script src="js/core/turns.js"></script>
+<script src="js/player/actions.js"></script>
+<script src="js/magic/abilities.js"></script>
+<script src="js/magic/spells.js"></script>
+<script src="js/magic/targeting.js"></script>
+<script src="js/items/use.js"></script>
+<script src="js/render/render.js"></script>
+<script src="js/render/sprites.js"></script>
+<script src="js/ui/look.js"></script>
+<script src="js/ui/overlays.js"></script>
+<script src="js/ui/inventory.js"></script>
+<script src="js/ui/almanac.js"></script>
+<script src="js/ui/perks.js"></script>
+<script src="js/ui/shop.js"></script>
+<script src="js/ui/help.js"></script>
+<script src="js/ui/title.js"></script>
+<script src="js/input/keyboard.js"></script>
+<script src="js/input/touch.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
